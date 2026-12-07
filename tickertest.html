@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<style>
+            .ticker{
+                    background-color: blue;
+                    position: fixed;
+                    bottom: 0;
+                    left: 0;
+                    width: 100vw;
+                    height: 40px;
+                    padding: none;
+                    margin: 0px;
+                .left{
+                        float: left;
+                        width: 180px;
+                        background-color: #ffff;
+                }
+                .right{
+                        float: right;
+                        width: calc(100vw - 180px);
+                }            
+            }
+            #tape {
+                        color: white;
+                        size: 30px;
+                }
+        
+        </style>
+        
+        
+</head>
+        
+        
+<body bgcolor="black">
+<div class="ticker"> 
+        <div class="left"><image height="40px" src="./boatnerd.gif"></image></div>
+        <div class="right"><marquee id="tape"></marquee></div>
+</div>
+
+<script>
+        fetch('https://api.thebugging.com/cors-proxy?url=https://www.boatnerd.com/feed/')
+                    .then(response => response.json())
+                    .then(data => {
+                        // Directly parse the XML string
+                        const parser = new DOMParser();
+                        const xmlDoc = parser.parseFromString(data.contents, "text/xml");
+                        const items = xmlDoc.getElementsByTagName("item");
+                        
+                        let fullText = "";
+                        
+                        for (let i = 0; i < items.length; i++) {
+                            let title = items[i].getElementsByTagName("title")[0].textContent;
+                            
+                            // Convert to all caps and separate entries by a dot
+                            fullText += title.toUpperCase() + "   •   ";
+                        }
+                        
+                        document.getElementById("tape").textContent = fullText;
+                    })
+                    .catch(error => console.error('Error fetching RSS feed:', error));
+</script>
+</body>
+
+</html>

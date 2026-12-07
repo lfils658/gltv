@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<head>
+        <title>GLTV: Great Lakes Television</title>
+        <link rel="icon" type="image/x-icon" href="./icon.ico">
+        <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+		<meta http-equiv="Pragma" content="no-cache">
+		<meta http-equiv="Expires" content="0">
+        <style>
+                body{
+                        padding: 0px;
+                        margin: 0px;
+                        overflow: hidden;
+                }
+                .zeroFit{
+                        padding: 0px;
+                        margin: 0px;
+                        border: 0px solid;
+                        overflow: hidden;
+                }
+                #videoFrame{
+                        width: 100vw;
+                        height: 100vh;
+                        z-index: -1;
+                        position: absolute;
+                        user-select: none;
+                        -webkit-user-select: none;
+						-moz-user-select: none; 
+						-ms-user-select: none;
+                }
+                #videoIFrame{
+                        width: 100vw; 
+                        height: 100vh; 
+                        user-select: none; 
+                        -webkit-user-select: none;
+                        -moz-user-select: none; 
+                        -ms-user-select: none; 
+                        pointer-events: none;
+                }
+                #promoContainer{
+                        /*height: 90px;*/
+                        position: absolute;
+                        top: 20px;
+                        left: 20px;
+                        text-align: center;
+                        background-color: transparent;
+                        border: 0px solid;
+                        
+                }
+                #promoLeft{
+                        width: 100px;
+                       	/*height: 90px;*/
+                        float: left;
+                        overflow: hidden;
+                        display: flex; 
+                        justify-content: center; 
+                        flex-direction: column;
+                        align-items: center;
+                        -webkit-filter: drop-shadow(5px 5px 5px #222);
+  						filter: drop-shadow(5px 5px 5px #222);
+                }
+                #timeBox{
+                        text-align: center;
+                        border: 1px solid #bebebe;
+                        background-color: #fcfcfc;
+                        border-radius: 5px;
+                        width: 76px;
+                        height: 20px;
+                }
+                #promoRight{
+                        width: 720px; 
+                        max-width: 720px;
+                       	height: 90px;
+                        border: 1px solid #bebebe;
+                        background-color: #fcfcfc;
+                        border-radius: 5px;
+                        text-align: center;
+                        float: right;
+                        overflow: hidden;
+                        -webkit-filter: drop-shadow(5px 5px 5px #222);
+  						filter: drop-shadow(5px 5px 5px #222);
+                }
+                #bottomContainer{
+                        position: absolute;
+						bottom: 20px;
+						width: 100%;
+                        text-align: center;
+                        -webkit-filter: drop-shadow(5px 5px 5px #222);
+  						filter: drop-shadow(5px 5px 5px #222);
+                }
+                #title{
+                        font-size: 200%;
+                        font-family: Arial, Helvetica, sans-serif;
+                        color: white;
+                        text-shadow: 2px 2px 4px #000000;
+                        text-align: left;
+                        margin-left: 5vw;
+                        z-index: 1;
+                }
+                #tickerFrame{
+                        width: 90vw;
+                        height: 92px; /*WillyWeather widget height*/
+                        z-index: 1;
+                        margin: auto;
+                }
+                #logo{
+                        width: 90p;
+                        height: 90px;
+                        float: left;
+                        border-radius: 5px;
+                        border: 1px solid #bebebe;
+                }
+                #logoImg{
+                        width: 90px;
+                        height: 90px;
+                }
+                #wxFrame{
+                        width: calc(90vw - 92px);
+                        height: 92px;
+                        float: left;
+                }
+                #wxIFrame{
+                        width: 100%; 
+                        height: 100%; 
+                        overflow: hidden;
+                }
+                #infoControls{
+                        position: fixed; 
+                        bottom: 5px; 
+                        left: 5px; 
+                        z-index: 2;
+                }
+                #infoControls img{
+                        -webkit-filter: drop-shadow(5px 5px 5px #222);
+  						filter: drop-shadow(5px 5px 5px #222);
+                }
+        </style>
+</head>
+<body>
+        
+        <div id="videoFrame" class="zeroFit">
+                <iframe class="zeroFit" id="videoIFrame" src="" contenteditable="false" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+        <div id="promoContainer">
+                <div id="promoLeft">
+                         <img width="70px" src="./GLTV3D.gif">
+                        <div id="timeBox">
+                        	<iframe src="https://free.timeanddate.com/clock/iabwts80/n5787/fc626262/tct/pct/ftb/bas0/bacbebebe/th2/ts1" frameborder="0" width="76" height="18" allowtransparency="true"></iframe>
+                        </div>
+
+                </div>
+                <div id="promoRight" style="visibility:hidden;">
+                         <img style="width:720; height: 90px;" src="">
+                </div>
+        </div>
+        
+		<div id="bottomContainer" class="zeroFit">
+        	<div id="title">Title</div>
+        	<div id="tickerFrame" class="zeroFit">
+         	        <div id="logo" class="zeroFit">
+                        <img class="zeroFit" id="logoImg" src="./GLTV.png">
+             	    </div>
+                	<div id="wxFrame" class="zeroFit">
+                      <iframe class="zeroFit" id="wxIFrame" scrolling="no" src=""></iframe>
+                	</div>
+        	</div>
+	</div>
+    <script>
+		function parseCSV(text) {
+    		const rows = [];
+    		let current = '';
+    		let row = [];
+    		let insideQuotes = false;
+
+    	for (let i = 0; i < text.length; i++) {
+        	const char = text[i];
+        	const next = text[i + 1];
+
+        	if (char === '"' && insideQuotes && next === '"') {
+            	current += '"';
+            	i++;
+        	} else if (char === '"') {
+            	insideQuotes = !insideQuotes;
+        	} else if (char === ',' && !insideQuotes) {
+            	row.push(current.trim());
+            	current = '';
+        	} else if ((char === '\n' || char === '\r') && !insideQuotes) {
+            	if (current.length > 0 || row.length > 0) {
+                	row.push(current.trim());
+                	rows.push(row);
+                	row = [];
+                	current = '';
+            	}
+        	} else {
+            	current += char;
+        	}
+    	}
+
+    	if (current.length > 0 || row.length > 0) {
+        	row.push(current.trim());
+        	rows.push(row);
+    	}
+
+    	return rows;
+	}
+
+	async function loadWebcamData() {
+    	const csvUrl = "http://lfils658.atwebpages.com/projects/gltv/v3/webcams.csv";
+
+    	try {
+        	const response = await fetch(csvUrl);
+        	const csvText = await response.text();
+
+        	const rows = parseCSV(csvText);
+
+        	const headers = rows[0].map(h => h.trim());
+        	const dataRows = rows.slice(1); // all webcams
+
+        	// Convert each row into an object
+        	const webcams = dataRows.map(row => {
+            	const obj = {};
+            	headers.forEach((h, i) => obj[h] = row[i]);
+            	return obj;
+        	});
+
+        	startRotation(webcams);
+
+    	} catch (err) {
+        	console.error("Error loading CSV:", err);
+    	}
+	}
+
+	function startRotation(webcams) {
+    	let index = 0;
+
+    	function update() {
+        	const cam = webcams[index];
+
+        	document.getElementById("title").textContent = cam.placeName;
+
+        	document.querySelector("#videoFrame iframe").src = cam.videoLink;
+        	document.querySelector("#wxFrame iframe").src = cam.wxLink;
+
+        	// --- PROMO LOGIC ADDED HERE ---
+        	const promoRight = document.getElementById("promoRight");
+        	const promoImg = document.querySelector("#promoRight img");
+
+        	if (cam.promoId && cam.promoId.trim() !== "") {
+            	promoRight.style.visibility = "visible";
+            	promoImg.src = cam.promoId;
+        	} else {
+            	promoRight.style.visibility = "hidden";
+            	promoImg.src = "";
+        	}
+        	// --------------------------------
+
+        	index = (index + 1) % webcams.length;
+    	}
+
+    	update(); // show first immediately
+    	setInterval(update, 30000); // rotate every x miliseconds
+	}
+
+	loadWebcamData();
+    </script>
+	<script>
+      	function info() {
+        	alert("--- GLTV: GREAT LAKES TELEVISION ------------------------------------\nGLTV combines stunning views of the Great Lakes along with news and weather forcasts.\n--- VERSION 3.0 LAUNCHED (03.14.26) ---\nWe've officially launched GLTV V3.0, featuring a fresh new look, improved stability, expanded functionality, and - for the first time - music!\n--- ENCOUNTER ISSUES? --- \nTry refreshing the page. If the issue persists, you may need to clear your browser's cache: \n      Windows/Linux: CTRL+SHIFT+R or CTRL+F5\n      Mac: CMD+SHIFT+R\n--- CONTACT ---\nNotice a bug? Want a new feature? Have an advertising inquiry? Email LFILS658 at LFILS658@GMAIL.COM.\n--- TERMS ---\nThird-party content available through GLTV is the sole property of its respective owners. BY USING GLTV, YOU AGREE TO THE LFILS658 TERMS AND THE TERMS OF THE GLTV CONTENT PROVIDERS.\nFor more info, visit lfils658.atwebpages.com/terms/\n--- GLTV: GREAT LAKES TELEVISION ------------------------------------\nVERSION 3.0.2 (08.13.26) (C) 2026 LFILS658. ALL RIGHTS RESERVED.")
+      	}
+    </script>
+    <div id="infoControls">
+    	<div style="float:left;">
+                <img src="./info.png" onclick="info()" style="cursor:pointer;"> 
+                &nbsp;
+        </div>
+        <div style="float:left;">
+                <img id="fullscreen-btn" src="fullscreen.png" onclick="toggleFullscreen()" style="cursor:pointer;">
+                &nbsp;
+        </div>
+		<div style="float:left;" data-video="56llPN9tS88" data-autoplay="0" data-loop="1" id="youtube-audio">
+        </div>
+    </div>
+    <script>
+    	const fullscreenBtn = document.getElementById("fullscreen-btn");
+
+			function toggleFullscreen() {
+  				if (!document.fullscreenElement) {
+    				document.documentElement.requestFullscreen();
+    				fullscreenBtn.src = "minimize.png";   // show minimize icon
+  				} else {
+    				document.exitFullscreen();
+    				fullscreenBtn.src = "fullscreen.png";  // show fullscreen icon
+  				}
+		}
+    </script>
+	<script src="https://www.youtube.com/iframe_api"></script>
+	<script>
+    function onYouTubeIframeAPIReady() {
+    	var e = document.getElementById("youtube-audio"),
+        	t = document.createElement("img");
+    	t.setAttribute("id", "youtube-icon"), t.style.cssText = "cursor:pointer;cursor:hand", e.appendChild(t);
+    	var a = document.createElement("div");
+    	a.setAttribute("id", "youtube-player"), e.appendChild(a);
+    	var o = function(e) {
+        	var a = e ? "play.png" : "mute.png";
+        	t.setAttribute("src", "http://lfils658.atwebpages.com/projects/gltv/v3/" + a)
+    	};
+    	e.onclick = function() {
+        	r.getPlayerState() === YT.PlayerState.PLAYING || r.getPlayerState() === YT.PlayerState.BUFFERING ? (r.pauseVideo(), o(!1)) : (r.playVideo(), o(!0))
+    	};
+    	var r = new YT.Player("youtube-player", {
+        	height: "0",
+        	width: "0",
+        	videoId: e.dataset.video,
+        	playerVars: {
+            	autoplay: e.dataset.autoplay,
+            	loop: e.dataset.loop
+        	},
+        	events: {
+            	onReady: function(e) {
+                	r.setPlaybackQuality("small"), o(r.getPlayerState() !== YT.PlayerState.CUED)
+            	},
+            	onStateChange: function(e) {
+                	e.data === YT.PlayerState.ENDED && o(!1)
+            	}
+        	}
+    	})
+	}
+    </script>
+</body>
+</html>
+                        
+                        
