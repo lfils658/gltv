@@ -204,7 +204,7 @@
 	}
 
 	async function loadWebcamData() {
-    	const csvUrl = "/webcams.csv";
+    	const csvUrl = "./webcams.csv";
 
     	try {
         	const response = await fetch(csvUrl);
@@ -276,7 +276,7 @@
                 <img id="fullscreen-btn" src="fullscreen.png" onclick="toggleFullscreen()" style="cursor:pointer;">
                 &nbsp;
         </div>
-		<div style="float:left;" data-video="56llPN9tS88" data-autoplay="0" data-loop="1" id="youtube-audio">
+				<div style="float:left;" data-video="56llPN9tS88" data-autoplay="0" data-loop="1" id="youtube-audio">
         </div>
     </div>
     <script>
@@ -302,7 +302,7 @@
     	a.setAttribute("id", "youtube-player"), e.appendChild(a);
     	var o = function(e) {
         	var a = e ? "play.png" : "mute.png";
-        	t.setAttribute("src", "/" + a)
+        	t.setAttribute("src", "./" + a)
     	};
     	e.onclick = function() {
         	r.getPlayerState() === YT.PlayerState.PLAYING || r.getPlayerState() === YT.PlayerState.BUFFERING ? (r.pauseVideo(), o(!1)) : (r.playVideo(), o(!0))
