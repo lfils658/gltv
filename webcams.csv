@@ -1,13 +1,13 @@
 placeName,videoLink,wxLink,promoId
-"Blue Water Bridge - Port Huron, MI",https://www.youtube.com/embed/AwP_Q6IGwFs?list=PL2NXeQv-LS6PGQJ633NBWZTp43b91y42w&autoplay=1&mute=1,http://lfils658.atwebpages.com/projects/gltv/weatherwidget/weatherwidget.html?lat=42.99&lon=-82.44,./promos/GLTVlive.png
-"Niagara Falls, ON",https://www.youtube.com/embed/qx7gry390YA?&autoplay=1&mute=1,http://lfils658.atwebpages.com/projects/gltv/weatherwidget/weatherwidget.html?lat=43.10&lon=-79.04,
-"Dossin Museum Center - Belle Isle, MI",https://www.youtube.com/embed/lo5OtAdWC2s?list=PL2NXeQv-LS6PGQJ633NBWZTp43b91y42w&autoplay=1&mute=1,http://lfils658.atwebpages.com/projects/gltv/weatherwidget/weatherwidget.html?lat=42.32&lon=-83.03,
-"Duluth Ship Canal - Duluth, MN",https://www.youtube.com/embed/HPS48TMmNag?list=PL2NXeQv-LS6PGQJ633NBWZTp43b91y42w&autoplay=1&mute=1,http://lfils658.atwebpages.com/projects/gltv/weatherwidget/weatherwidget.html?lat=46.80&lon=-92.09,
-"Sault Ste Marie, MI",https://www.youtube.com/embed/TkY4BzCikQ4?list=PL2NXeQv-LS6PGQJ633NBWZTp43b91y42w&autoplay=1&mute=1,http://lfils658.atwebpages.com/projects/gltv/weatherwidget/weatherwidget.html?lat=46.50&lon=-84.35,
-"Macinac Bridge - Macinaw City, MI",https://www.youtube.com/embed/Mf_qId_7mlM?list=PLsjmUtvO5b8TdWNI-iJ8qv4mbE-SqgEPX&autoplay=1&mute=1,http://lfils658.atwebpages.com/projects/gltv/weatherwidget/weatherwidget.html?lat=45.78&lon=-84.73,
-"Cleveland, OH",https://www.youtube.com/embed/iHqqkh_Lths?&autoplay=1&mute=1,http://lfils658.atwebpages.com/projects/gltv/weatherwidget/weatherwidget.html?lat=41.50&lon=-81.70,./promos/GLTVads.png
-"Chicago, IL",https://www.youtube.com/embed/O0UGT7AT3aw?&autoplay=1&mute=1,http://lfils658.atwebpages.com/projects/gltv/weatherwidget/weatherwidget.html?lat=41.85&lon=-87.65,./promos/promo3.jpg
-"Milwaukee, WI",https://www.youtube.com/embed/MT5Og9gOKuM?&autoplay=1&mute=1,http://lfils658.atwebpages.com/projects/gltv/weatherwidget/weatherwidget.html?lat=43.04&lon=-87.91,
-"SUNY Oswego - Oswego, NY",https://www.youtube.com/embed/wfhQTU0HrpY?&autoplay=1&mute=1,http://lfils658.atwebpages.com/projects/gltv/weatherwidget/weatherwidget.html?lat=43.45&lon=-76.54,
-"Port Colborne, ON",https://www.youtube.com/embed/yF7XdpkL34w?list=PLsjmUtvO5b8TdWNI-iJ8qv4mbE-SqgEPX&autoplay=1&mute=1,http://lfils658.atwebpages.com/projects/gltv/weatherwidget/weatherwidget.html?lat=42.89&lon=-79.25,./promos/GLTVca.png
-"Cherry Beach - Toronto, ON",https://www.youtube.com/embed/axD_9MHqFts?&autoplay=1&mute=1,http://lfils658.atwebpages.com/projects/gltv/weatherwidget/weatherwidget.html?lat=43.64&lon=-79.34,
+"Blue Water Bridge - Port Huron, MI",https://www.youtube.com/embed/AwP_Q6IGwFs?list=PL2NXeQv-LS6PGQJ633NBWZTp43b91y42w&autoplay=1&mute=1,https://lfils658.github.io/gltv/weatherwidget/weatherwidget.html?lat=42.99&lon=-82.44,./promos/GLTVlive.png
+"Niagara Falls, ON",https://www.youtube.com/embed/qx7gry390YA?&autoplay=1&mute=1,https://lfils658.github.io/gltv/weatherwidget/weatherwidget.html?lat=43.10&lon=-79.04,
+"Dossin Museum Center - Belle Isle, MI",https://www.youtube.com/embed/lo5OtAdWC2s?list=PL2NXeQv-LS6PGQJ633NBWZTp43b91y42w&autoplay=1&mute=1,https://lfils658.github.io/gltv/weatherwidget/weatherwidget.html?lat=42.32&lon=-83.03,
+"Duluth Ship Canal - Duluth, MN",https://www.youtube.com/embed/HPS48TMmNag?list=PL2NXeQv-LS6PGQJ633NBWZTp43b91y42w&autoplay=1&mute=1,https://lfils658.github.io/gltv/weatherwidget/weatherwidget.html?lat=46.80&lon=-92.09,
+"Sault Ste Marie, MI",https://www.youtube.com/embed/TkY4BzCikQ4?list=PL2NXeQv-LS6PGQJ633NBWZTp43b91y42w&autoplay=1&mute=1,https://lfils658.github.io/gltv/weatherwidget/weatherwidget.html?lat=46.50&lon=-84.35,
+"Macinac Bridge - Macinaw City, MI",https://www.youtube.com/embed/Mf_qId_7mlM?list=PLsjmUtvO5b8TdWNI-iJ8qv4mbE-SqgEPX&autoplay=1&mute=1,https://lfils658.github.io/gltv/weatherwidget/weatherwidget.html?lat=45.78&lon=-84.73,
+"Cleveland, OH",https://www.youtube.com/embed/iHqqkh_Lths?&autoplay=1&mute=1,https://lfils658.github.io/gltv/weatherwidget/weatherwidget.html?lat=41.50&lon=-81.70,./promos/GLTVads.png
+"Chicago, IL",https://www.youtube.com/embed/O0UGT7AT3aw?&autoplay=1&mute=1,https://lfils658.github.io/gltv/weatherwidget/weatherwidget.html?lat=41.85&lon=-87.65,./promos/promo3.jpg
+"Milwaukee, WI",https://www.youtube.com/embed/MT5Og9gOKuM?&autoplay=1&mute=1,https://lfils658.github.io/gltv/weatherwidget/weatherwidget.html?lat=43.04&lon=-87.91,
+"SUNY Oswego - Oswego, NY",https://www.youtube.com/embed/wfhQTU0HrpY?&autoplay=1&mute=1,https://lfils658.github.io/gltv/weatherwidget/weatherwidget.html?lat=43.45&lon=-76.54,
+"Port Colborne, ON",https://www.youtube.com/embed/yF7XdpkL34w?list=PLsjmUtvO5b8TdWNI-iJ8qv4mbE-SqgEPX&autoplay=1&mute=1,https://lfils658.github.io/gltv/weatherwidget/weatherwidget.html?lat=42.89&lon=-79.25,./promos/GLTVca.png
+"Cherry Beach - Toronto, ON",https://www.youtube.com/embed/axD_9MHqFts?&autoplay=1&mute=1,https://lfils658.github.io/gltv/weatherwidget/weatherwidget.html?lat=43.64&lon=-79.34,
