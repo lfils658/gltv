@@ -302,7 +302,7 @@
     	a.setAttribute("id", "youtube-player"), e.appendChild(a);
     	var o = function(e) {
         	var a = e ? "play.png" : "mute.png";
-        	t.setAttribute("src", "http://lfils658.atwebpages.com/projects/gltv/v3/" + a)
+        	t.setAttribute("src", "/" + a)
     	};
     	e.onclick = function() {
         	r.getPlayerState() === YT.PlayerState.PLAYING || r.getPlayerState() === YT.PlayerState.BUFFERING ? (r.pauseVideo(), o(!1)) : (r.playVideo(), o(!0))
