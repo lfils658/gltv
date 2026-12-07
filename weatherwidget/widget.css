@@ -1,0 +1,683 @@
+/* leaderboard static css content */
+body {
+	background: transparent;
+	font-weight: normal;
+	font-size: 12px;
+	line-height: 18px;
+	padding: 0;
+	margin: 0;
+}
+fieldset{border:none;}
+.widget {
+	position: relative;
+		background-image: -webkit-linear-gradient(top,rgba(255,255,255,.5),rgba(255,255,255,0));
+		background-image: -moz-linear-gradient(top,rgba(255,255,255,.5),rgba(255,255,255,0));
+		background-image: -ms-linear-gradient(top,rgba(255,255,255,.5),rgba(255,255,255,0));
+	background-image: linear-gradient(top,rgba(255,255,255,.5),rgba(255,255,255,0));
+		filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#30FFFFFF',endColorstr='#00FFFFFF',GradientType=0);
+	border-radius: 5px 5px 0 0;
+	border: 1px solid #ccc;
+	border-color: rgba(0,0,0,.2);
+		-webkit-box-shadow: inset 0 1px 2px rgba(255,255,255,.1);
+		-moz-box-shadow: inset 0 1px 2px rgba(255,255,255,.1);
+		-ms-box-shadow: inset 0 1px 2px rgba(255,255,255,.1);
+	box-shadow: inset 0 1px 2px rgba(255,255,255,.1);
+		-webkit-background-clip: border-box;
+		-moz-background-clip: border-box;
+		-ms-background-clip: border-box;
+	background-clip: border-box;
+		-webkit-box-sizing: border-box;
+		-moz-box-sizing: border-box;
+	box-sizing: border-box;
+	border-radius: 5px;
+	padding: 0 20px 0 220px;
+	height: 92px;
+}
+form {
+	position: absolute;
+	top: -1px;
+	left: -1px;
+		-webkit-box-sizing: border-box;
+		-moz-box-sizing: border-box;
+	box-sizing: border-box;
+	width: 220px;
+	padding: 5px;
+	z-index: 1;
+}
+form fieldset {
+	display: block;
+	border: none;
+	padding: 0;
+	margin: 0;
+}
+form.active {
+	z-index: 3;
+}
+form.search {
+	padding-right: 25px;
+}
+form [type="search"] {
+		-webkit-background-clip: padding-box;
+		-moz-background-clip: padding-box;
+		-ms-background-clip: padding-box;
+	background-clip: padding-box;
+		-webkit-box-sizing: border-box;
+		-moz-box-sizing: border-box;
+		-ms-box-sizing: border-box;
+	box-sizing: border-box;
+	border: 1px solid rgba(0,0,0,.2);
+	border-right: none;
+	border-radius: 2px 0 0 2px;
+		-webkit-box-shadow:
+			inset 0 1px 2px rgba(0,0,0,.1),
+			0 1px 0 rgba(255,255,255,.5);
+		-moz-box-shadow:
+			inset 0 1px 2px rgba(0,0,0,.1),
+			0 1px 0 rgba(255,255,255,.5);
+		-ms-box-shadow:
+			inset 0 1px 2px rgba(0,0,0,.1),
+			0 1px 0 rgba(255,255,255,.5);
+	box-shadow:
+		inset 0 1px 2px rgba(0,0,0,.1),
+		0 1px 0 rgba(255,255,255,.5);
+	font-weight: normal;
+	font-size: 12px;
+	line-height: 18px;
+	color: rgba(0,0,0,.6);
+	width: 100%;
+	height: 20px;
+	padding: 2px 3px;
+	margin: 0;
+		-webkit-appearance: none;
+		-moz-appearance: none;
+	appearance: none;
+	cursor: pointer;
+}
+form [type="search"]:focus {
+	border-color: rgba(0,0,0,.6);
+	outline: none;
+	cursor: text;
+}
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  display: none;
+}
+form button {
+	position: absolute;
+	top: 5px;
+	right: 5px;
+	background: #666;
+	background: rgba(0,0,0,.6);
+		background-image: -webkit-linear-gradient(top,rgba(255,255,255,.2),rgba(255,255,255,0));
+		background-image: -moz-linear-gradient(top,rgba(255,255,255,.2),rgba(255,255,255,0));
+		background-image: -ms-linear-gradient(top,rgba(255,255,255,.2),rgba(255,255,255,0));
+	background-image: linear-gradient(top,rgba(255,255,255,.2),rgba(255,255,255,0));
+	border: none;
+	border-radius: 0 2px 2px 0;
+		-webkit-box-sizing: border-box;
+		-moz-box-sizing: border-box;
+		-ms-box-sizing: border-box;
+	box-sizing: border-box;
+		-webkit-box-shadow: inset 0 0 0 1px rgba(0,0,0,.2);
+		-moz-box-shadow: inset 0 0 0 1px rgba(0,0,0,.2);
+	box-shadow: inset 0 0 0 1px rgba(0,0,0,.2);
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	cursor: pointer;
+}
+form button:active {
+	background-color: rgba(0,0,0,.8);
+}
+form button i {
+	display: block;
+	position: absolute;
+	top: 0;
+	left: 0;
+	background: url(http://lfils658.atwebpages.com/projects/gltv/weatherwidget/sprites/sprite.png) -60px -8px;
+	width: 20px;
+	height: 20px;
+	text-indent: -9999em;
+	padding: 0;
+	margin: 0;
+}
+form .select button i {
+	background-position: -112px -8px;
+}
+form h1 {
+	font-size: 12px;
+	line-height: 20px;
+	text-align: center;
+	color: #fff;
+	color: rgba(255,255,255,.8);
+	margin: 0;
+}
+form .results {
+	display: none;
+	position: absolute;
+	top: 25px;
+	left: 5px;
+	right: 5px;
+	background: rgba(255,255,255,.9);
+	border: 1px solid rgba(0,0,0,.2);
+	border-top: none;
+		-webkit-box-shadow: 0 1px 3px rgba(0,0,0,.2);
+		-moz-box-shadow: 0 1px 3px rgba(0,0,0,.1);
+		-ms-box-shadow: 0 1px 3px rgba(0,0,0,.1);
+	box-shadow: 0 1px 3px rgba(0,0,0,.1);
+	list-style-type: none;
+	padding: 0;
+	margin: 0;
+	z-index: 3;
+}
+form.active .results {
+	display: block;
+}
+form .results li {
+	color: #5f5f5f;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	padding: 0 5px;
+}
+form .results li:hover {
+	background: #226be4;
+	color: #fff;
+	padding: 0 6px;
+	margin: 0 -1px;
+	cursor: pointer;
+}
+.today, .today .overlay {
+	position: absolute;
+	top: 28px;
+	left: 4px;
+	background-image: -webkit-linear-gradient(top,rgba(255,255,255,.7),rgba(255,255,255,.7));
+	background-image: -moz-linear-gradient(top,rgba(255,255,255,.7),rgba(255,255,255,.7));
+	background-image: -ms-linear-gradient(top,rgba(255,255,255,.7),rgba(255,255,255,.7));
+	background-image: linear-gradient(top,rgba(255,255,255,.7),rgba(255,255,255,.7));
+		filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#DDFFFFFF',endColorstr='#DDFFFFFF',GradientType=0);
+	border-radius: 2px;
+		-webkit-box-shadow:
+			inset 0 0 0 1px rgba(0,0,0,.1),
+			inset 0 0 3px rgba(0,0,0,.3),
+			0 1px 0 rgba(255,255,255,.5);
+		-moz-box-shadow:
+			inset 0 0 0 1px rgba(0,0,0,.1),
+			inset 0 0 3px rgba(0,0,0,.3),
+			0 1px 0 rgba(255,255,255,.5);
+		-ms-box-shadow:
+			inset 0 0 0 1px rgba(0,0,0,.1),
+			inset 0 0 3px rgba(0,0,0,.3),
+			0 1px 0 rgba(255,255,255,.5);
+	box-shadow:
+		inset 0 0 0 1px rgba(0,0,0,.1),
+		inset 0 0 3px rgba(0,0,0,.3),
+		0 1px 0 rgba(255,255,255,.5);
+	color: #666;
+	color: rgba(0,0,0,.6);
+	width: 210px;
+	height: 58px;
+	overflow: hidden;
+}
+.today::after {
+	content: '';
+	display: block;
+	clear: both;
+}
+.today .current {
+	position: relative;
+	display: block;
+	text-align: center;
+	font-weight: bold;
+	font-size: 16px;
+	color: rgba(0,0,0,.6);
+	width: 70px;
+	padding: 9px 0 13px;
+	float: left;
+}
+.today .current:after {
+	content: '';
+	position: absolute;
+	background: #ccc;
+	background: rgba(0,0,0,.2);
+	top: 7px;
+	right: 0;
+	bottom: 7px;
+	width: 1px;
+}
+.today .current::after {
+	content: '';
+	position: absolute;
+	background: #ccc;
+	background: rgba(0,0,0,.2);
+	top: 7px;
+	right: 0;
+	bottom: 7px;
+	width: 1px;
+}
+.today .current strong {
+	display: block;
+	font-weight: normal;
+	font-size: 12px;
+	text-transform: uppercase;
+}
+.today .real-time {
+	list-style-type: none;
+	color: rgba(0,0,0,.6);
+	padding: 5px 7px 5px 0;
+	margin: 0;
+	float: right;
+}
+.today .real-time li {
+	line-height: 12px;
+	padding: 2px 0;
+}
+.today .real-time li::after {
+	content: '';
+	display: block;
+	clear: both;
+}
+.today .real-time li strong {
+	background: #fff;
+	border: 1px solid #ddd;
+	border-color: rgba(0,0,0,.1);
+	border-radius: 2px;
+	font-weight: normal;
+	text-align: center;
+	line-height: 10px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	width: 58px;
+	float: right;
+}
+.secondary {
+	background-image: -webkit-linear-gradient(top,rgba(255,255,255,.7),rgba(255,255,255,.7));
+	background-image: -moz-linear-gradient(top,rgba(255,255,255,.7),rgba(255,255,255,.7));
+	background-image: -ms-linear-gradient(top,rgba(255,255,255,.7),rgba(255,255,255,.7));
+	background-image: linear-gradient(top,rgba(255,255,255,.7),rgba(255,255,255,.7));
+		filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#DDFFFFFF',endColorstr='#DDFFFFFF',GradientType=0);
+	border-top: 1px solid #ccc;
+	border-top-color: rgba(0,0,0,.1);
+	border-bottom: 1px solid #ccc;
+	border-bottom-color: rgba(0,0,0,.1);
+	border-left: 1px solid #333;
+	border-left-color: rgba(0,0,0,.8);
+	border-right: 1px solid #333;
+	border-right-color: rgba(0,0,0,.8);
+	margin: -1px;
+}
+.secondary .forecast {
+	list-style-type: none;
+	color: #666;
+	color: rgba(0,0,0,.6);
+	padding: 0;
+	margin: 0;
+}
+.secondary .forecast::after {
+	content: '';
+	display: block;
+	clear: both;
+}
+.secondary .forecast > li {
+	position: relative;
+		-webkit-box-sizing: border-box;
+		-moz-box-sizing: border-box;
+	box-sizing: border-box;
+	text-align: center;
+	width: 20%;
+	height: 90px;
+	padding: 4px 5px;
+	float: left;
+	cursor: pointer;
+}
+.secondary .forecast > li:hover {
+	background: rgba(255,255,255,.3);
+}
+.secondary .forecast > li.active {
+	background: rgba(0,0,0,.1) !important;
+}
+.secondary .forecast > li.active:before,
+.secondary .forecast > li.active:after {
+	content: '';
+	position: absolute;
+	top: 19px;
+	left: 50%;
+	border-right: 10px solid transparent;
+	border-bottom: 10px solid #ddd;
+	border-bottom-color: rgba(0,0,0,.2);
+	border-left: 10px solid transparent;
+	margin-left: -10px;
+	z-index: 11;
+}
+.secondary .forecast > li.active::before,
+.secondary .forecast > li.active::after {
+	content: '';
+	position: absolute;
+	top: 19px;
+	left: 50%;
+	border-right: 10px solid transparent;
+	border-bottom: 10px solid #ddd;
+	border-bottom-color: rgba(0,0,0,.2);
+	border-left: 10px solid transparent;
+	margin-left: -10px;
+	z-index: 11;
+}
+.secondary .forecast > li.active:after {
+	top: 20px;
+	border-bottom-color: #fff;
+}
+.secondary .forecast > li.active::after {
+	top: 20px;
+	border-bottom-color: #fff;
+}
+.secondary .forecast > li + li {
+	border-left: 1px solid #ccc;
+	border-left-color: rgba(0,0,0,.2);
+}
+.secondary .forecast time {
+	display: block;
+	font-weight: bold;
+}
+.secondary .forecast .precis-icon {
+	display: block;
+	background: url(http://lfils658.atwebpages.com/projects/gltv/weatherwidget/sprites/sprite-precis.png) -136px -10px;
+	width: 32px;
+	height: 32px;
+	margin: -3px auto 3px;
+}
+.secondary .forecast .precis-icon.fine {
+	background-position: -10px -10px;
+}
+.secondary .forecast .precis-icon.mostly-fine {
+	background-position: -52px -10px;
+}
+.secondary .forecast .precis-icon.high-cloud {
+	background-position: -94px -10px;
+}
+.secondary .forecast .precis-icon.partly-cloudy {
+	background-position: -136px -10px;
+}
+.secondary .forecast .precis-icon.mostly-cloudy {
+	background-position: -178px -10px;
+}
+.secondary .forecast .precis-icon.cloudy {
+	background-position: -220px -10px;
+}
+.secondary .forecast .precis-icon.overcast {
+	background-position: -262px -10px;
+}
+.secondary .forecast .precis-icon.shower-or-two {
+	background-position: -10px -52px;
+}
+.secondary .forecast .precis-icon.chance-shower-fine {
+	background-position: -52px -52px;
+}
+.secondary .forecast .precis-icon.chance-shower-cloud {
+	background-position: -94px -52px;
+}
+.secondary .forecast .precis-icon.drizzle {
+	background-position: -136px -52px;
+}
+.secondary .forecast .precis-icon.few-showers {
+	background-position: -178px -52px;
+}
+.secondary .forecast .precis-icon.showers-rain {
+	background-position: -220px -52px;
+}
+.secondary .forecast .precis-icon.heavy-showers-rain {
+	background-position: -262px -52px;
+}
+.secondary .forecast .precis-icon.chance-thunderstorm-fine {
+	background-position: -10px -94px;
+}
+.secondary .forecast .precis-icon.chance-thunderstorm-cloud {
+	background-position: -52px -94px;
+}
+.secondary .forecast .precis-icon.chance-thunderstorm-showers {
+	background-position: -94px -94px;
+}
+.secondary .forecast .precis-icon.thunderstorm {
+	background-position: -136px -94px;
+}
+.secondary .forecast .precis-icon.chance-snow-fine {
+	background-position: -178px -94px;
+}
+.secondary .forecast .precis-icon.chance-snow-cloud {
+	background-position: -220px -94px;
+}
+.secondary .forecast .precis-icon.snow-and-rain {
+	background-position: -262px -94px;
+}
+.secondary .forecast .precis-icon.light-snow {
+	background-position: -10px -136px;
+}
+.secondary .forecast .precis-icon.snow {
+	background-position: -52px -136px;
+}
+.secondary .forecast .precis-icon.heavy-snow {
+	background-position: -94px -136px;
+}
+.secondary .forecast .precis-icon.wind {
+	background-position: -136px -136px;
+}
+.secondary .forecast .precis-icon.frost {
+	background-position: -178px -136px;
+}
+.secondary .forecast .precis-icon.fog {
+	background-position: -220px -136px;
+}
+.secondary .forecast .precis-icon.hail {
+	background-position: -262px -136px;
+}
+.secondary .forecast .precis-icon.dust {
+	background-position: -10px -178px;
+}
+.secondary .forecast .max-min {
+	background: #fff;
+	border: 1px solid #ccc;
+	border-radius: 2px;
+	list-style-type: none;
+	line-height: 16px;
+	width: 79px;
+	padding: 0;
+	margin: 0 auto;
+}
+.secondary .forecast .max-min:after {
+	content: '';
+	display: block;
+	clear: both;
+}
+.secondary .forecast .max-min::after {
+	content: '';
+	display: block;
+	clear: both;
+}
+.secondary .forecast .max-min li {
+	text-align: center;
+	width: 38px;
+	float: left;
+}
+.secondary .forecast .max-min li + li {
+	border-left: 1px solid #ccc;
+	border-left-color: rgba(0,0,0,.2);
+}
+.secondary .forecast .short-precis {
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	margin: 0;
+}
+.secondary .forecast .long-precis {
+	display: none;
+	position: fixed;
+	bottom: 1px;
+	right: 21px;
+	left: 221px;
+	background: #fff;
+		filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#DDFFFFFF',endColorstr='#DDFFFFFF',GradientType=0);
+	background: rgba(255,255,255,.9);
+		-webkit-background-clip: padding-box;
+		-moz-background-clip: padding-box;
+	background-clip: padding-box;
+	border-top: 1px solid #ddd;
+	border-top-color: rgba(0,0,0,.2);
+	box-shadow: inset 0 0 5px #fff;
+	color: #5f5f5f;
+	text-align: left;
+	height: 58px;
+	padding: 3px 5px 0;
+	margin: 0;
+	overflow: hidden;
+		-webkit-transition: all .3s ease;
+		-moz-transition: all .3s ease;
+		-ms-transition: all .3s ease;
+	transition: all .3s ease;
+	z-index: 10;
+	cursor: default;
+}
+.secondary .forecast .active .long-precis {
+	display: block;
+}
+.secondary .forecast .active .long-precis p {
+	margin: 0;
+}
+.secondary aside {
+	position: absolute;
+	top: 0;
+	right: 0;
+	font-weight: bold;
+	text-align: center;
+	color: rgba(255,255,255,.8);
+	width: 20px;
+	height: 92px;
+}
+.secondary aside .logo {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	background: url(http://lfils658.atwebpages.com/projects/gltv/weatherwidget/sprites/sprite.png) -38px -12px;
+	width: 12px;
+	height: 12px;
+	margin: -6px 0 0 -6px;
+}
+.secondary aside .logo.light {
+	background-position: -12px -12px;
+}
+
+.today .overlay {
+	position: absolute;
+	top: 60px;
+	left: 0;
+	background-image: -webkit-linear-gradient(top,rgba(255,255,255,.9),rgba(255,255,255,.9));
+	background-image: -moz-linear-gradient(top,rgba(255,255,255,.9),rgba(255,255,255,.9));
+	background-image: -ms-linear-gradient(top,rgba(255,255,255,.9),rgba(255,255,255,.9));
+	background-image: linear-gradient(top,rgba(255,255,255,.9),rgba(255,255,255,.9));
+		filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#DDFFFFFF',endColorstr='#DDFFFFFF',GradientType=0);
+	border-radius: 2px;
+		-webkit-box-shadow:
+			inset 0 0 0 1px rgba(0,0,0,.1),
+			inset 0 0 3px rgba(0,0,0,.3),
+			0 1px 0 rgba(255,255,255,.5);
+		-moz-box-shadow:
+			inset 0 0 0 1px rgba(0,0,0,.1),
+			inset 0 0 3px rgba(0,0,0,.3),
+			0 1px 0 rgba(255,255,255,.5);
+		-ms-box-shadow:
+			inset 0 0 0 1px rgba(0,0,0,.1),
+			inset 0 0 3px rgba(0,0,0,.3),
+			0 1px 0 rgba(255,255,255,.5);
+	box-shadow:
+		inset 0 0 0 1px rgba(0,0,0,.1),
+		inset 0 0 3px rgba(0,0,0,.3),
+		0 1px 0 rgba(255,255,255,.5);
+	width: 196px;
+	height: 48px;
+	padding: 5px 7px;
+	opacity: 0;
+		-webkit-transition: all .3s ease;
+		-moz-transition: all .3s ease;
+		-ms-transition: all .3s ease;
+	transition: all .3s ease;
+	z-index: 10;
+	overflow-y: auto;
+}
+.today:hover .overlay {
+	top: 0;
+	opacity: 1;
+}
+.overlay .real-time {
+		-webkit-box-sizing: border-box;
+		-moz-box-sizing: border-box;
+	box-sizing: border-box;
+	width: 100% !important;
+	padding: 0;
+}
+.overlay .real-time::after {
+	content: '';
+	display: block;
+	clear: both;
+}
+.overlay .real-time li strong {
+	width: 80px;
+}
+.today time {
+	display: none;
+}
+@media screen and (max-width: 699px) {
+	.secondary .forecast > li {
+		width: 25%;
+	}
+	.secondary .forecast > li.day-5 {
+		display: none;
+	}
+}
+@media screen and (max-width: 599px) {
+	.secondary .forecast > li {
+		width: 33.333%;
+	}
+	.secondary .forecast > li.day-4 {
+		display: none;
+	}
+}
+@media screen and (max-width: 499px) {
+	.secondary .forecast > li {
+		width: 50%;
+	}
+	.secondary .forecast > li.day-3 {
+		display: none;
+	}
+}
+
+/* @group retina support */
+@media
+only screen and (-webkit-min-device-pixel-ratio: 2),
+only screen and (min--moz-device-pixel-ratio: 2),
+only screen and (min-device-pixel-ratio: 2) {
+	form button i,
+	.secondary aside .logo {
+		background-image: url(http://lfils658.atwebpages.com/projects/gltv/weatherwidget/sprites/sprite@2x.png);
+			-webkit-background-size: 373px;
+			-moz-background-size: 373px;
+		background-size: 373px;
+	}
+	.secondary .forecast .precis-icon {
+		background-image: url(http://lfils658.atwebpages.com/projects/gltv/weatherwidget/sprites/sprite-precis@2x.png);
+			-webkit-background-size: 306px;
+			-moz-background-size: 306px;
+		background-size: 306px;
+	}
+}
+/* @end */
+
+
+body, form [type="search"] {font-family: "Helvetica Neue", Helvetica, Arial, Verdana, sans-serif;}
+.widget {background-color: #eeeeee;}
+.secondary, .today, .today .overlay {background-color: #eeeeee;}
+.today .current {width: 70px;}
+.today .real-time {width: 125px;}
+
+	form h1 {color: #444; color: rgba(0,0,0,.6);}
+	.secondary {border-left: 1px solid #aaa; border-left-color: rgba(0,0,0,.2); border-right: 1px solid #aaa; border-right-color: rgba(0,0,0,.2);}

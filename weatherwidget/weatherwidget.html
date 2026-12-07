@@ -1,0 +1,236 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Current Weather</title>
+
+    <!-- Your local WillyWeather CSS -->
+    <link href="widget.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="widget">
+
+    <!-- HEADER -->
+    <div id="header">
+        <form class="fixed" onsubmit="return false;">
+            <!--<h1>Current Weather</h1>-->
+            <h1>Weather for L <span id="headerLat"></span>&#176;N, &#955; <span id="headerLon"></span>&#176;E</h1>
+        </form>
+    </div>
+
+    <!-- TODAY BLOCK -->
+    <section class="today">
+        <span class="current">
+            <strong>Now</strong>
+            <span id="ww-temp">-- °F</span>
+        </span>
+
+        <ul class="real-time">
+            <li>Humidity <strong id="ww-humidity">--%</strong></li>
+            <li>Dew Point <strong id="ww-dewpoint">-- °F</strong></li>
+            <li>Pressure <strong id="ww-pressure">-- hPa</strong></li>
+        </ul>
+
+        <div class="overlay">
+            <ul class="real-time">
+                <li>Wind <strong id="ww-wind">-- mph</strong></li>
+                <li>Wind Gusts <strong id="ww-gusts">-- mph</strong></li>
+                <li>Rain Last Hour <strong id="ww-rain-hour">-- in</strong></li>
+                <li>Rain Today <strong id="ww-rain-day">-- in</strong></li>
+            </ul>
+            <time id="ww-updated">Updated at --:--</time>
+        </div>
+    </section>
+
+    <!-- FORECAST BLOCK -->
+    <section class="secondary">
+        <ul class="forecast" id="ww-forecast-list">
+            <!-- JS fills this -->
+        </ul>
+        <aside style="line-height: 11.5px; font-family: 'consolas', momospace; color: #656565;">
+            L<br>F<br>I<br>L<br>S<br>6<br>5<br>8<!--<span style="line-height: 90px;">L<br>F<br>I<br>L<br>S<br>6<br>5<br>8</span>-->
+        </aside>
+    </section>
+
+</div>
+
+<script>
+// -----------------------------
+// 1. Read lat/lon from URL
+// -----------------------------
+const params = new URLSearchParams(location.search);
+const lat = params.get("lat");
+const lon = params.get("lon");
+
+// -----------------------------
+// 2. Icon mapping → your CSS
+// -----------------------------
+function getIconClass(code) {
+    if (code === 0) return "fine";
+    if (code === 1) return "mostly-fine";
+    if (code === 2) return "partly-cloudy";
+    if (code === 3) return "cloudy";
+
+    if (code === 45 || code === 48) return "fog";
+
+    if (code >= 51 && code <= 57) return "drizzle";
+    if (code >= 61 && code <= 65) return "showers-rain";
+    if (code >= 66 && code <= 67) return "heavy-showers-rain";
+
+    if (code >= 71 && code <= 77) return "snow";
+    if (code === 85 || code === 86) return "heavy-snow";
+
+    if (code >= 95) return "thunderstorm";
+
+    return "cloudy";
+}
+
+// -----------------------------
+// 3. Build Open-Meteo URL
+// -----------------------------
+const apiURL =
+  `https://api.open-meteo.com/v1/forecast` +
+  `?latitude=${lat}&longitude=${lon}` +
+  `&current_weather=true` +
+  `&hourly=temperature_2m,relativehumidity_2m,surface_pressure,dewpoint_2m,precipitation,rain,windspeed_10m,windgusts_10m` +
+  `&daily=temperature_2m_max,temperature_2m_min,weathercode,precipitation_sum` +
+  `&temperature_unit=fahrenheit` +
+  `&windspeed_unit=mph` +
+  `&precipitation_unit=inch` +
+  `&forecast_days=5`;
+
+// -----------------------------
+// 4. Fetch weather
+// -----------------------------
+async function fetchWeather() {
+    const res = await fetch(apiURL);
+    return await res.json();
+}
+
+// Find index of current time in hourly array
+function findHourlyIndex(data) {
+    const t = data.current_weather.time;
+    return data.hourly.time.indexOf(t);
+}
+
+// -----------------------------
+// 5. Update TODAY block
+// -----------------------------
+function updateToday(data) {
+    const idx = findHourlyIndex(data);
+    const h = data.hourly;
+    const c = data.current_weather;
+
+    document.getElementById("ww-temp").textContent =
+        Math.round(c.temperature) + " °F";
+
+    if (idx >= 0) {
+        document.getElementById("ww-humidity").textContent =
+            h.relativehumidity_2m[idx] + "%";
+        document.getElementById("ww-dewpoint").textContent =
+            Math.round(h.dewpoint_2m[idx]) + " °F";
+        document.getElementById("ww-pressure").textContent =
+            Math.round(h.surface_pressure[idx]) + " hPa";
+        document.getElementById("ww-wind").textContent =
+            Math.round(h.windspeed_10m[idx]) + " mph";
+        document.getElementById("ww-gusts").textContent =
+            Math.round(h.windgusts_10m[idx]) + " mph";
+        document.getElementById("ww-rain-hour").textContent =
+            (h.precipitation[idx] || 0).toFixed(2) + " in";
+    }
+
+    const rainToday = (data.daily.precipitation_sum[0] || 0).toFixed(2);
+    document.getElementById("ww-rain-day").textContent = rainToday + " in";
+
+    const t = new Date(c.time);
+    const timeStr = t.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    document.getElementById("ww-updated").textContent = "Updated at " + timeStr;
+}
+
+// -----------------------------
+// 6. Forecast text helpers
+// -----------------------------
+function getShortText(code) {
+    if (code === 0) return "Clear";
+    if (code === 1) return "Mostly Fine";
+    if (code === 2) return "Partly Cloudy";
+    if (code === 3) return "Cloudy";
+    if (code === 45 || code === 48) return "Fog";
+    if (code >= 51 && code <= 57) return "Drizzle";
+    if (code >= 61 && code <= 67) return "Rain";
+    if (code >= 71 && code <= 77) return "Snow";
+    if (code >= 80 && code <= 82) return "Showers";
+    if (code >= 85 && code <= 86) return "Snow Showers";
+    if (code >= 95) return "Thunderstorms";
+    return "Cloudy";
+}
+
+function getLongText(code) {
+    return getShortText(code) + " expected.";
+}
+
+// -----------------------------
+// 7. Update FORECAST block
+// -----------------------------
+function updateForecast(data) {
+    const list = document.getElementById("ww-forecast-list");
+    list.innerHTML = "";
+
+    // Loop through ALL 6 days: today + next 5
+    for (let i = 0; i < Math.min(data.daily.time.length, 6); i++) {
+
+        // Force UTC so the day name is correct
+        const iso = data.daily.time[i];              // e.g. "2025-03-18"
+        const date = new Date(iso + "T12:00:00Z");   // noon UTC avoids timezone rollback
+
+        const dayName = date.toLocaleDateString(undefined, { weekday: "short" });
+        const monthDay = date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+
+        const min = Math.round(data.daily.temperature_2m_min[i]);
+        const max = Math.round(data.daily.temperature_2m_max[i]);
+        const code = data.daily.weathercode[i];
+        const iconClass = getIconClass(code);
+
+        const shortText = getShortText(code);
+        const longText = getLongText(code);
+
+        const li = document.createElement("li");
+        li.className = "day-0" + (i + 1); // day-01, day-02, etc.
+
+        li.innerHTML = `
+            <time>${dayName} ${monthDay}</time>
+            <i class="precis-icon ${iconClass}"></i>
+            <ul class="max-min">
+                <li class="min">${min} &deg;F</li>
+                <li class="max">${max} &deg;F</li>
+            </ul>
+            <p class="short-precis" title="${shortText}">${shortText}</p>
+            <div class="long-precis">
+                <p><strong>District Forecast:</strong> ${longText}</p>
+            </div>
+        `;
+
+        list.appendChild(li);
+    }
+}
+
+
+// -----------------------------
+// 8. Init
+// -----------------------------
+(async () => {
+    const data = await fetchWeather();
+    updateToday(data);
+    updateForecast(data);
+})();
+        
+// -----------------------------
+// 9. Update header with lat/lon
+// -----------------------------
+document.getElementById("headerLat").textContent = lat;
+document.getElementById("headerLon").textContent = lon;
+</script>
+
+</body>
+</html>
