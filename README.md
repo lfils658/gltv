@@ -1,2 +1,8 @@
-# GLTV: Great Lakes Television 
-Placeholder repository for <a href="http://lfils658.atwebpages.com/projects/gltv/v3/">GLTV</a>.
+<div align="center">
+  <img src="GLTV.png" width="120" alt="Project logo">
+
+  # GLTV: GREAT LAKES TELEVISION
+
+  GLTV combines stunning views of the Great Lakes along with news and weather forecasts.
+
+</div>
